@@ -1,0 +1,25 @@
+# System & Tools
+.DS_Store
+.vscode/
+*.log
+.env
+.env.*
+
+# Docker / Database
+mysql/
+mysql-dump/
+
+# Backups & Old Data
+server-data-backup/
+server-data-old-*/
+server-data-vanilla/
+
+# txAdmin & Server Data
+txData/
+server-data/*/cache/
+server-data/*/server.cfg.bkp
+server-data/*/simple-backup/
+*.replxx_history
+
+# Crash dumps
+crash-dumps/

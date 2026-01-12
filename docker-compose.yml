@@ -1,0 +1,38 @@
+services:
+  database:
+    image: mariadb:10.11
+    container_name: fivem_db
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE}
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+    volumes:
+      - ./mysql:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  fivem:
+    image: alpine:3.20
+    container_name: fivem_server
+    restart: unless-stopped
+    ports:
+      - "30120:30120/tcp"
+      - "30120:30120/udp"
+      - "40120:40120/tcp"
+    environment:
+      - LICENSE_KEY=${LICENSE_KEY}
+      - TXHOST_TXA_PORT=40120
+      - TXHOST_DATA_PATH=/txData
+      - DB_CONNECTION_STRING=mysql://${MARIADB_USER}:${MARIADB_PASSWORD}@fivem_db/${MARIADB_DATABASE}?charset=utf8mb4
+    volumes:m
+      - ./server-data:/txData/QboxProject
+      - ./txData:/txData
+      - ./entrypoint.sh:/entrypoint.sh
+    working_dir: /opt/fivem
+    entrypoint: ["/bin/sh", "/entrypoint.sh"]
+    tty: true
+    stdin_open: true
+    depends_on:
+      - database

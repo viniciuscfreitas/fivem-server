@@ -1,0 +1,97 @@
+## --- Network & Security ---
+## [txAdmin CFG validator]: onesync MUST only be set in the txAdmin settings page.
+# set onesync on                   # Infinity (Performance Boost)
+set sv_requestParanoia 2         # Flood protection
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
+sv_endpointprivacy true          # Hide player IPs from external logs
+
+## --- License Key ---
+# Uses environment variable passed from Docker
+sv_licenseKey "${LICENSE_KEY}"
+
+## --- Server Info ---
+sv_hostname "FiveM Qbox Server (Docker)"
+sets sv_projectName "Qbox Roleplay BR"
+sets sv_projectDesc "Servidor Otimizado Qbox"
+sets tags "default, roleplay, br, pt-br, qbox, optimized"
+sets locale "pt-BR"
+load_server_icon myLogo.png
+sv_maxclients 48
+set steam_webApiKey "none"
+
+## --- Build & Database ---
+sv_enforceGameBuild 3258
+set mysql_connection_string "${DB_CONNECTION_STRING}"
+set mysql_slow_query_warning 150 # Warn if DB query takes > 150ms
+
+## --- Qbox Core Configuration ---
+setr qb_locale "pt"              # Core language to PT
+setr illenium-appearance:locale "pt-BR"
+setr weather_disablecd true      # Disable weather sync cooldown
+
+# Compatibility & Features
+setr qbx:enableBridge "true"     # Keep true for QBCore script compatibility
+set qbx:enableQueue "true"
+set qbx:discordLink "discord.gg/seuserver"
+
+# Logic Optimization
+set qbx:max_jobs_per_player 1
+set qbx:max_gangs_per_player 1
+set qbx:setjob_replaces "true"
+set qbx:setgang_replaces "true"
+set qbx:cleanPlayerGroups "true" # Database hygiene on startup
+
+# Vehicle Persistence: "Semi" is safer/lighter than "Full" for most servers
+setr qbx:enableVehiclePersistence "false"
+setr qbx:vehiclePersistenceType "semi"
+
+# Reduce Chat Spam (UI Performance)
+set resources_useSystemChat true
+set qbx_chat:joinMessage ""
+set qbx_chat:quitMessage ""
+
+## --- External Configs ---
+# Execute specific configs cleanly
+exec voice.cfg
+exec ox.cfg
+exec permissions.cfg
+exec misc.cfg
+
+## --- NPWD (Phone) ---
+set npwd:framework "qbx"
+set SCREENSHOT_BASIC_TOKEN ""
+set NPWD_AUDIO_TOKEN ""
+
+## --- Resource Control ---
+# Default FiveM Resources
+ensure mapmanager
+ensure chat
+ensure spawnmanager
+ensure sessionmanager
+ensure hardcap
+ensure baseevents
+stop basic-gamemode # Explicitly stop to avoid conflict
+
+# Critical Libraries (Order Matters)
+ensure ox_lib
+ensure qbx_core
+ensure ox_target
+
+# Categories
+ensure [ox]
+ensure [qbx]
+ensure [standalone]
+ensure [voice]
+ensure [maps]
+ensure [vehicles]
+ensure [clothing]
+# ensure [assets]
+
+# Phone
+ensure [npwd-apps]
+ensure qbx_npwd
+ensure npwd
+
+## --- Permissions ---
+add_principal identifier.fivem:412313 group.admin # Vinicius_Freitas
